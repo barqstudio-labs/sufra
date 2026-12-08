@@ -3,7 +3,7 @@ import { useStore } from '../store.tsx'
 import { allDishes } from '../data/dishes.ts'
 import { DAYS, MEALS } from '../types.ts'
 import type { Dish, MealKey, PlanEntry } from '../types.ts'
-import { buildPlanText, plannedMeals } from '../utils.ts'
+import {buildPlanText, plannedMeals, arNum} from '../utils.ts'
 import { IconWhatsApp, IconPrint, IconTrash, IconSearch } from './Icons.tsx'
 
 interface PickerTarget {
@@ -52,7 +52,7 @@ export default function WeekPlan() {
       <div className="card-head">
         <div>
           <h2>خطة الأسبوع</h2>
-          <p className="sub">{filled} وجبة مخططة من ٢١ · دوس على أي خانة تختار الطبق</p>
+          <p className="sub">{arNum(filled)} وجبة مخططة من ٢١ · دوس على أي خانة تختار الطبق</p>
         </div>
         <div className="head-actions">
           <a
