@@ -57,7 +57,7 @@ export default function ShoppingList() {
       <div className="card-head">
         <div>
           <h2>قائمة المشتريات</h2>
-          <p className="sub">{total} صنف · {doneCount} اتشطب</p>
+          <p className="sub">{arNum(total)} صنف · {arNum(doneCount)} اتشطب</p>
         </div>
         <div className="head-actions">
           <a
