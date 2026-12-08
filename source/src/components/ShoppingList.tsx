@@ -3,7 +3,7 @@ import { useStore } from '../store.tsx'
 import { allDishes } from '../data/dishes.ts'
 import { CATEGORIES } from '../types.ts'
 import type { Category } from '../types.ts'
-import { buildShoppingList, buildShareText, formatQty, uid } from '../utils.ts'
+import { buildShoppingList, buildShareText, formatQty, uid, arNum, latinNum } from '../utils.ts'
 import { IconWhatsApp, IconPrint, IconCopy, IconPlus, IconTrash } from './Icons.tsx'
 
 export default function ShoppingList() {
@@ -144,11 +144,11 @@ export default function ShoppingList() {
           />
           <input
             className="tiny"
-            type="number"
-            min="0.25"
-            step="0.25"
-            value={qty}
-            onChange={e => setQty(e.target.value)}
+            type="text"
+            inputMode="decimal"
+            dir="ltr"
+            value={arNum(qty)}
+            onChange={e => setQty(latinNum(e.target.value).replace(/[^0-9.]/g, ''))}
             aria-label="الكمية"
           />
           <input
