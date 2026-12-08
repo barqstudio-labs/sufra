@@ -103,9 +103,9 @@ export function buildPlanText(state: AppState, dishes: Dish[]): string {
 }
 
 export function formatQty(qty: number): string {
-  if (Number.isInteger(qty)) return String(qty)
+  if (Number.isInteger(qty)) return arNum(qty)
   const rounded = Math.round(qty * 100) / 100
-  return rounded.toLocaleString('en-US', { maximumFractionDigits: 2 })
+  return arNum(rounded.toLocaleString('en-US', { maximumFractionDigits: 2 }))
 }
 
 export function uid(): string {
@@ -114,3 +114,11 @@ export function uid(): string {
 
 export const MEAL_ORDER = MEALS
 export type { MealKey }
+
+export function arNum(v: number | string): string {
+  return String(v).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d])
+}
+
+export function latinNum(v: string): string {
+  return v.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+}
