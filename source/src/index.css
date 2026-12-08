@@ -541,3 +541,11 @@ button:active { transform: translateY(1px); }
 [data-theme="dark"] .btn-secondary { background: #1b1712; color: #f3ece2; border-color: #322a22; }
 [data-theme="dark"] .btn-ghost { color: #b3a696; }
 [data-theme="dark"] .btn-ghost:hover { color: #f3ece2; }
+
+/* mobile: extra-item form as a tidy grid */
+@media (max-width: 560px) {
+  .extra-form { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+  .extra-form .grow { grid-column: 1 / -1; }
+  .extra-form .btn-primary { grid-column: 1 / -1; }
+  .extra-form input, .extra-form select { width: 100%; min-width: 0; }
+}
