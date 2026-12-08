@@ -3,7 +3,7 @@ import { useStore } from '../store.tsx'
 import { allDishes } from '../data/dishes.ts'
 import { CATEGORIES } from '../types.ts'
 import type { Category, Dish, Ingredient } from '../types.ts'
-import { formatQty, uid } from '../utils.ts'
+import { formatQty, uid, arNum, latinNum } from '../utils.ts'
 import { IconPlus, IconTrash, IconSearch } from './Icons.tsx'
 
 interface Row {
@@ -73,7 +73,7 @@ export default function Dishes() {
       <div className="card-head">
         <div>
           <h2>الأطباق</h2>
-          <p className="sub">{dishes.length} طبق في المكتبة · {state.customDishes.length} من عندك</p>
+          <p className="sub">{arNum(dishes.length)} طبق في المكتبة · {arNum(state.customDishes.length)} من عندك</p>
         </div>
         <button className="btn-primary small" onClick={() => setAdding(a => !a)}>
           <IconPlus /> طبق جديد
@@ -89,7 +89,7 @@ export default function Dishes() {
             </div>
             <div className="field small-field">
               <label>يكفي كام؟</label>
-              <input type="number" min="1" max="20" value={servings} onChange={e => setServings(e.target.value)} />
+              <input type="text" inputMode="numeric" dir="ltr" value={arNum(servings)} onChange={e => setServings(latinNum(e.target.value).replace(/[^0-9]/g, ""))} />
             </div>
           </div>
 
@@ -129,7 +129,7 @@ export default function Dishes() {
             <button className="dish-head" onClick={() => setOpenId(openId === d.id ? null : d.id)}>
               <span className="dish-name">{d.name}</span>
               <span className="dish-meta">
-                {d.ingredients.length} مكوّن · تكفي {d.servings}
+                {arNum(d.ingredients.length)} مكوّن · تكفي {arNum(d.servings)}
                 {d.custom && <span className="tag">طبقك</span>}
               </span>
             </button>
