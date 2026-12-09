@@ -80,7 +80,7 @@ function Shell() {
       </main>
 
       <footer className="app-footer">
-        <span>مجاني · بدون تسجيل · بياناتك على جهازك · يعمل أوفلاين</span>
+        <span>مجاني · بدون تسجيل · بياناتك على جهازك · يعمل أوفلاين · <a href={`${import.meta.env.BASE_URL}NOTICE.txt`} target="_blank" rel="noopener noreferrer">إشعار المصادر</a> · <a href={`${import.meta.env.BASE_URL}LICENSE`} target="_blank" rel="noopener noreferrer">الترخيص</a></span>
       </footer>
     </div>
   )
