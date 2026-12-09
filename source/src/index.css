@@ -183,7 +183,7 @@ body::before {
 .btn-whatsapp { background: #1f8a4c; color: #fff; }
 .btn-whatsapp.disabled { opacity: .45; pointer-events: none; }
 .small { font-size: 12.5px; padding: 7px 11px; border-radius: 9px; }
-.btn-primary:disabled, .btn-secondary:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary:disabled, .btn-secondary:disabled { opacity: 1; background: var(--disabled-bg); color: var(--disabled-ink); border-color: var(--disabled-line); cursor: not-allowed; }
 
 .icon-btn {
   background: transparent;
@@ -549,3 +549,4 @@ button:active { transform: translateY(1px); }
   .extra-form .btn-primary { grid-column: 1 / -1; }
   .extra-form input, .extra-form select { width: 100%; min-width: 0; }
 }
+:root { --disabled-bg: var(--accent-bg); --disabled-ink: var(--muted); --disabled-line: var(--border-2); }
