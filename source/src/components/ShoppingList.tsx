@@ -81,7 +81,7 @@ export default function ShoppingList() {
       {total > 0 && (
         <div className="progress">
           <div className="progress-bar"><span style={{ width: `${pct}%` }} /></div>
-          <span className="progress-text">{pct}%</span>
+          <span className="progress-text">{arNum(pct)}%</span>
         </div>
       )}
 
