@@ -59,6 +59,8 @@ export interface AppState {
   checked: Record<string, boolean>
   /** keys the user deleted from the shopping list on purpose */
   removed: string[]
+  /** fingerprint of the plan that `removed` belongs to; any plan change clears removed */
+  removedFor?: string
 }
 
 export interface ShoppingLine {
