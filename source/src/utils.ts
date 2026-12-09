@@ -16,6 +16,7 @@ export function buildShoppingList(dishes: Dish[], state: AppState): ShoppingLine
       const portions = entry.portions || 1
       for (const ing of dish.ingredients) {
         const key = `${ing.name}|${ing.unit}`
+        if (state.removed?.includes(key)) continue
         const found = lines.get(key)
         if (found) {
           found.qty += ing.qty * portions
@@ -36,6 +37,7 @@ export function buildShoppingList(dishes: Dish[], state: AppState): ShoppingLine
 
   for (const extra of state.extraItems) {
     const key = `extra:${extra.id}`
+    if (state.removed?.includes(key)) continue
     lines.set(key, {
       key,
       name: extra.name,
@@ -105,7 +107,7 @@ export function buildPlanText(state: AppState, dishes: Dish[]): string {
 export function formatQty(qty: number): string {
   if (Number.isInteger(qty)) return arNum(qty)
   const rounded = Math.round(qty * 100) / 100
-  return arNum(rounded.toLocaleString('en-US', { maximumFractionDigits: 2 })).replace('.', '٫')
+  return arNum(rounded.toLocaleString('en-US', { maximumFractionDigits: 2 }))
 }
 
 export function uid(): string {
