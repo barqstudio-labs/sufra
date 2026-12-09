@@ -57,6 +57,8 @@ export interface AppState {
   customDishes: Dish[]
   extraItems: ExtraItem[]
   checked: Record<string, boolean>
+  /** keys the user deleted from the shopping list on purpose */
+  removed: string[]
 }
 
 export interface ShoppingLine {
