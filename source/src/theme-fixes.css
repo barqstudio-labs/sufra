@@ -1,0 +1,40 @@
+/* Family fixes: disabled surfaces + in-app confirm dialog.
+   Loaded after index.css so these rules win. */
+:root {
+  --disabled-bg: #f0ece4;
+  --disabled-ink: #6b6257;
+  --disabled-line: #e0d8ca;
+}
+
+[data-theme="dark"] {
+  --disabled-bg: #262119;
+  --disabled-ink: #a89a89;
+  --disabled-line: #3a3227;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-whatsapp.disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  border-color: var(--disabled-line);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.btn-whatsapp.disabled { pointer-events: none; }
+
+dialog.confirm {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  padding: 20px;
+  width: calc(100% - 40px);
+  max-width: 340px;
+}
+dialog.confirm::backdrop { background: rgba(20, 15, 10, .5); }
+dialog.confirm h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+dialog.confirm p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+.confirm-actions { display: flex; gap: 8px; justify-content: flex-start; }
+.confirm-actions button { min-height: 44px; }
