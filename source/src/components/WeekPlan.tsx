@@ -4,6 +4,7 @@ import { allDishes } from '../data/dishes.ts'
 import { DAYS, MEALS } from '../types.ts'
 import type { Dish, MealKey, PlanEntry } from '../types.ts'
 import {buildPlanText, plannedMeals, arNum} from '../utils.ts'
+import { ConfirmDialog } from './ConfirmDialog.tsx'
 import { IconWhatsApp, IconPrint, IconTrash, IconSearch } from './Icons.tsx'
 
 interface PickerTarget {
@@ -17,6 +18,7 @@ export default function WeekPlan() {
   const byId = useMemo(() => new Map(dishes.map(d => [d.id, d])), [dishes])
   const [target, setTarget] = useState<PickerTarget | null>(null)
   const [query, setQuery] = useState('')
+  const [ask, setAsk] = useState<'clear' | 'reset' | null>(null)
 
   const filled = plannedMeals(state)
 
@@ -41,7 +43,7 @@ export default function WeekPlan() {
   }
 
   function clearWeek() {
-    if (confirm('تحب تمسح خطة الأسبوع كلها؟')) patch({ plan: {} })
+    patch({ plan: {} })
   }
 
   const planText = buildPlanText(state, dishes)
@@ -120,11 +122,8 @@ export default function WeekPlan() {
       </div>
 
       <div className="row-actions">
-        <button className="btn-ghost small" onClick={clearWeek}>امسح خطة الأسبوع</button>
-        <button
-          className="btn-ghost small"
-          onClick={() => { if (confirm('تبدأ من جديد وتمسح كل حاجة؟')) reset() }}
-        >
+        <button className="btn-ghost small" onClick={() => setAsk('clear')}>امسح خطة الأسبوع</button>
+        <button className="btn-ghost small" onClick={() => setAsk('reset')}>
           ابدأ من جديد
         </button>
       </div>
@@ -162,6 +161,23 @@ export default function WeekPlan() {
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={ask === 'clear'}
+        title="تمسح خطة الأسبوع؟"
+        body="هتتشال كل الوجبات المخططة من الأسبوع."
+        confirmLabel="امسح الخطة"
+        onConfirm={() => { setAsk(null); clearWeek() }}
+        onCancel={() => setAsk(null)}
+      />
+      <ConfirmDialog
+        open={ask === 'reset'}
+        title="تبدأ من جديد؟"
+        body="هيتمسح كل حاجة: الخطة وقائمة المشتريات والأطباق اللي ضفتها."
+        confirmLabel="ابدأ من جديد"
+        onConfirm={() => { setAsk(null); reset() }}
+        onCancel={() => setAsk(null)}
+      />
     </section>
   )
 }
