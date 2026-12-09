@@ -1,4 +1,4 @@
-import type { AppState, Dish, ShoppingLine, Category, PlanEntry, MealKey } from './types.ts'
+import type { AppState, Dish, ShoppingLine, Category, PlanEntry, MealKey, Plan } from './types.ts'
 import { CATEGORIES, DAYS, MEALS } from './types.ts'
 
 export function buildShoppingList(dishes: Dish[], state: AppState): ShoppingLine[] {
@@ -107,7 +107,23 @@ export function buildPlanText(state: AppState, dishes: Dish[]): string {
 export function formatQty(qty: number): string {
   if (Number.isInteger(qty)) return arNum(qty)
   const rounded = Math.round(qty * 100) / 100
-  return arNum(rounded.toLocaleString('en-US', { maximumFractionDigits: 2 }))
+  return arNum(rounded.toLocaleString('en-US', { maximumFractionDigits: 2 })).replace('.', '٫')
+}
+
+/** Signature of the plan (dish + portions per slot). Any change means "removed" no longer applies. */
+export function planFingerprint(plan: Plan | undefined): string {
+  if (!plan) return ''
+  const parts: string[] = []
+  for (const day of DAYS) {
+    const dayPlan = plan[day]
+    if (!dayPlan) continue
+    for (const meal of MEALS) {
+      const e = dayPlan[meal]
+      if (!e) continue
+      parts.push(`${day}/${meal}/${e.dishId}/${e.portions || 1}`)
+    }
+  }
+  return parts.join('|')
 }
 
 export function uid(): string {
