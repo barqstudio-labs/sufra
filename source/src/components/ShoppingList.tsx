@@ -173,9 +173,16 @@ export default function ShoppingList() {
           <button
             className="btn-ghost small"
             onClick={() => {
+              const gone = lines.filter(l => state.checked[l.key]).map(l => l.key)
+              if (gone.length === 0) return
+              const extraGone = new Set(gone.filter(k => k.startsWith('extra:')).map(k => k.slice(6)))
               const cleared = { ...state.checked }
-              for (const l of lines) delete cleared[l.key]
-              patch({ checked: cleared })
+              for (const k of gone) delete cleared[k]
+              patch({
+                checked: cleared,
+                extraItems: state.extraItems.filter(e => !extraGone.has(e.id)),
+                removed: [...(state.removed ?? []), ...gone.filter(k => !k.startsWith('extra:'))],
+              })
             }}
           >
             امسح المشطوب من القائمة
