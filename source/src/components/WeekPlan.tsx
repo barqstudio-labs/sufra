@@ -92,7 +92,7 @@ export default function WeekPlan() {
                             onChange={e => setPortions(day, meal, Number(e.target.value))}
                             aria-label={`مقدار ${dish.name}`}
                           >
-                            <option value={0.5}>½</option>
+                            <option value={0.5}>نصف</option>
                             <option value={1}>١×</option>
                             <option value={2}>٢×</option>
                             <option value={3}>٣×</option>
