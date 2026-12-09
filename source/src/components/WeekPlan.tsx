@@ -151,7 +151,7 @@ export default function WeekPlan() {
                 <li key={d.id}>
                   <button className="pick-item" onClick={() => pick(d)}>
                     <span className="pick-name">{d.name}</span>
-                    <span className="pick-meta">{d.ingredients.length} مكوّن · تكفي {d.servings}</span>
+                    <span className="pick-meta">{arNum(d.ingredients.length)} مكوّن · تكفي {arNum(d.servings)}</span>
                   </button>
                 </li>
               ))}
