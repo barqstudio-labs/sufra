@@ -24,7 +24,9 @@ jobs:
           npm install --no-audit --no-fund
           PAGES_BASE=/sufra/ npm run build
       - name: Merge the fresh build into the published folder
-        run: cp -r source/dist/. site/
+        run: |
+          cp -r source/dist/. site/
+          cp LICENSE NOTICE site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
