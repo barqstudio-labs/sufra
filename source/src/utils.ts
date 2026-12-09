@@ -105,7 +105,7 @@ export function buildPlanText(state: AppState, dishes: Dish[]): string {
 export function formatQty(qty: number): string {
   if (Number.isInteger(qty)) return arNum(qty)
   const rounded = Math.round(qty * 100) / 100
-  return arNum(rounded.toLocaleString('en-US', { maximumFractionDigits: 2 }))
+  return arNum(rounded.toLocaleString('en-US', { maximumFractionDigits: 2 })).replace('.', '٫')
 }
 
 export function uid(): string {
