@@ -26,7 +26,7 @@ jobs:
       - name: Merge the fresh build into the published folder
         run: |
           cp -r source/dist/. site/
-          cp LICENSE NOTICE site/
+          cp LICENSE NOTICE.txt site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
