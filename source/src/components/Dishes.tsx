@@ -5,6 +5,7 @@ import { CATEGORIES } from '../types.ts'
 import type { Category, Dish, Ingredient } from '../types.ts'
 import { formatQty, uid, arNum, latinNum } from '../utils.ts'
 import { IconPlus, IconTrash, IconSearch } from './Icons.tsx'
+import { ConfirmDialog } from './ConfirmDialog.tsx'
 
 interface Row {
   name: string
@@ -20,6 +21,7 @@ export default function Dishes() {
   const dishes = useMemo(() => allDishes(state.customDishes), [state.customDishes])
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState<string | null>(null)
+  const [askDel, setAskDel] = useState<string | null>(null)
   const [adding, setAdding] = useState(false)
   const [name, setName] = useState('')
   const [servings, setServings] = useState('4')
@@ -63,9 +65,14 @@ export default function Dishes() {
   }
 
   function removeDish(id: string) {
-    if (!confirm('تحب تحذف الطبق من مكتبتك؟')) return
-    patch({ customDishes: state.customDishes.filter(d => d.id !== id) })
-    if (openId === id) setOpenId(null)
+    setAskDel(id)
+  }
+
+  function confirmRemove() {
+    if (!askDel) return
+    patch({ customDishes: state.customDishes.filter(d => d.id !== askDel) })
+    if (openId === askDel) setOpenId(null)
+    setAskDel(null)
   }
 
   return (
@@ -154,6 +161,15 @@ export default function Dishes() {
         ))}
         {filtered.length === 0 && <li className="pick-empty">مفيش نتائج.</li>}
       </ul>
+
+      <ConfirmDialog
+        open={askDel !== null}
+        title="تحذف الطبق من مكتبتك؟"
+        body="الطبق هيتشال من المكتبة، ولو كان في خطة الأسبوع هيتشال منها كمان."
+        confirmLabel="احذف الطبق"
+        onConfirm={confirmRemove}
+        onCancel={() => setAskDel(null)}
+      />
     </section>
   )
 }
