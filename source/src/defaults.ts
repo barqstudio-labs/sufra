@@ -8,4 +8,5 @@ export const DEFAULT_STATE: AppState = {
   extraItems: [],
   checked: {},
   removed: [],
+  removedFor: '',
 }
